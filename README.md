@@ -1,67 +1,71 @@
-# Dr. Majid Farooq — Research Website, v3
+# Dr. Majid Farooq — research website / v4 J&K climate explorer
 
 **Domain:** https://majidfarooq.info  
-**Current GitHub repository:** https://github.com/majidrsgis-crypto/majidfarooq-website
+**Repository:** https://github.com/majidrsgis-crypto/majidfarooq-website  
+**New dashboard:** https://majidfarooq.info/climate.html
 
-## What's new in version 3
+## What was changed
 
-1. **Research Impact** (`impact.html`): CV-derived unique publication counts plus OpenAlex metrics obtained by querying ORCID `0000-0002-7813-3474`. Citation totals, indexed works and h-index are *only* displayed if the ORCID author record is uniquely matched; no fabricated fallback citations. Includes publication-year chart, citation-year chart and top cited indexed work links.
-2. **Enhanced Research Atlas** (`atlas.html`): clickable Leaflet/OpenStreetMap map, publication/project filters, linked summaries, directory, export to GeoJSON and the existing KML. **Point coordinates are approximate reference locations; no study-area boundaries are represented.** The page degrades to the previous world SVG and location directory if Leaflet fails to load.
-3. **Climate Data Explorer** (`climate.html`): user-selected location, 1980–2025 date range, annual temperature and precipitation time series, 12-month mean seasonal cycle, annual data table and CSV download, obtained from the Open-Meteo ERA5 Historical Weather API. Data are exploratory **gridded ERA5 reanalysis** — not station observations, formal climate trends or forecasts.
-4. **Home and navigation:** three discreet homepage links to the data tools, with links also present in the mobile menu and footer. Original page structure, public biography, photos and bibliography are retained.
+The original v3 website is preserved with its homepage, published works, projects, research atlas, impact dashboard, blog and professional photographs. The `climate.html` page was rebuilt as an original **Jammu & Kashmir climate knowledge explorer** informed by the themes of the World Bank Climate Change Knowledge Portal (CCKP).
 
-## Replace the deployed website on GitHub Pages
+### Historical climate (1980–2025, user-selectable)
+- Daily **ERA5 reanalysis**, retrieved from Open-Meteo for the selected settlement coordinate.
+- Annual time series: mean temperature, mean daily max, annual rainfall sum, annual number of hot days, heavy-rain days and frost nights.
+- Comparison of first and last 10 years of the selected period and a **descriptive** linear slope per decade (only when at least 10 valid years).
+- Twelve-month seasonal climatology and monthly-anomaly heatmap.
+- CSV download of returned and derived annual series.
 
-**Your domain and GoDaddy DNS do not need to change.** GitHub Pages can continue using `main` / `(root)` and `majidfarooq.info`.
+### Future climate (1995–2049)
+- Downscaled **HighResMIP** model daily output from Open-Meteo Climate API: MRI-AGCM3-2-S, EC-Earth3P-HR, MPI-ESM1-2-XR, or FGOALS-f3-H.
+- Model-baseline (1995–2014) and late comparison periods (2031–2040; 2041–2049).
+- Time series and period-comparison charts, CSV download.
+- Explicit label: **single HighResMIP model**; **not** an SSP-based multi-model ensemble or World Bank CMIP6 J&K area average.
+- This free API **ends in 2049**. SSP2-4.5/SSP5-8.5 through 2100 require an independently processed J&K extract from World Bank's gridded CCKP CMIP6 data.
 
-1. Keep a backup of the current website ZIP.
-2. Download and **extract** the full v3 ZIP on your computer. Do not upload the ZIP file itself.
-3. Open https://github.com/majidrsgis-crypto/majidfarooq-website and choose **Code**.
-4. Choose **Add file → Upload files**.
-5. Open the extracted v3 folder. Select all contents inside it, including all `.html` files and `assets`, and drag them into GitHub's upload area. Keep the existing directory structure. When asked to replace same-named files, use the new ones.
-6. Enter a commit message such as `Add impact dashboard, research map and climate explorer`, and choose **Commit changes**.
-7. Open **Actions** and check that the `pages build and deployment` workflow finishes, then refresh https://majidfarooq.info with Ctrl+Shift+R.
-8. Verify `/impact.html`, `/atlas.html` and `/climate.html`.
+### Deep dives
+- Days with precipitation ≥20 mm (yearly count).
+- Longest consecutive annual dry spell with precipitation <1 mm/day.
+- Days with daily max ≥30°C.
+- Nights with daily min <0°C.
+- All values are calculated from the selected point-grid daily reanalysis; no future hazard probability, flood polygons, glacier losses, or district-level risk is inferred.
 
-> If GitHub's web upload won't replace certain files as a batch, edit/replace those files individually within the repository, or use GitHub Desktop (commit then push). Do not delete the repository, remove the `CNAME` file or modify GoDaddy DNS.
+### Regional map
+- Leaflet + OpenStreetMap reference markers for **12 locations only in Jammu & Kashmir UT**; no Ladakh locations.
+- Selecting a marker updates the location input; the actual climate API values still require loading.
+- GeoJSON export of point references.
+- Reference point coordinates are approximate, not official boundaries or district-wide climate data.
 
-### Full v3 file inventory
+## IMPORTANT: This is NOT a mirrored World Bank portal
 
-- `index.html` — homepage and three new portal links
-- `impact.html` — new research impact interface
-- `climate.html` — new ERA5 climate explorer interface
-- `atlas.html` — enhanced interactive atlas
-- `assets/impact.js` — OpenAlex fetch, caching and charts
-- `assets/climate.js` — ERA5 fetch, calculations, charts and CSV export
-- `assets/atlas-interactive.js` — Leaflet map, filters, location detail and GeoJSON
-- `assets/style.css` — existing design plus tool styles and responsive layout
-- `assets/locations.js` — sourced research reference locations
-- `assets/works.js` — CV-derived publications
-- All original `.html` content pages, portraits, CV, map geometry, icons, KML and navigation scripts
-- `CNAME` — contains `majidfarooq.info`; **retain**
-- `.nojekyll` — keep if included
+The World Bank Climate Change Knowledge Portal supplies national / ADM1 / watershed and 0.25° gridded climate data, including CMIP6 projections to 2100 and more deep-dive variables. A **current J&K UT-specific area-weighted CCKP aggregate was not verified**. The project's currently integrated real-time charts **come from Open-Meteo**, not World Bank CCKP, and are restricted to the selected coordinate. This distinction is prominently disclosed on the web page. World Bank CCKP remains the authoritative source linked for further climate model and deep-dive datasets.
 
-## Data sources and accuracy
+To reproduce more of World Bank's 2100 scenario graphs and regional maps rigorously, an explicit, verified **J&K UT boundary geometry** and processing of CCKP's global NetCDFs is required. Please consult `CCKP_JK_DATA_PIPELINE.md` for a recommended workflow. Do **not** substitute India-wide CCKP statistics for J&K-specific values or use a legacy J&K-and-Ladakh polygon without disclosing its scope.
 
-- [OpenAlex API](https://help.openalex.org/api/): author metrics depend on a **single exact ORCID match**. API queries are attempted client-side, and the result is cached in the visitor's browser for 24 hours. If unavailable, the CV archive remains visible, while citation-related fields show `—` instead of made-up data. OpenAlex and Google Scholar metrics should not be presented interchangeably.
-- [ORCID](https://orcid.org/0000-0002-7813-3474): identity identifier used to match the OpenAlex author record.
-- [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api): non-commercial API access with rate limits, no embedded secret. Uses `models=era5` at `archive-api.open-meteo.com`, requesting `temperature_2m_mean,precipitation_sum` daily, GMT days. ERA5 is a roughly 0.25-degree grid; geographic selection is a **point query** (not gridded clipping or district-level extraction). Not a substitute for quality-controlled station data or robust trend analysis.
-- [Leaflet](https://leafletjs.com/download) 1.9.4 via official integrity-pinned CDN; [OpenStreetMap](https://www.openstreetmap.org/copyright) tiles, with attribution and no bulk downloading. Basemap tile access requires internet and may be rate-limited.
-- Personal publication and project summaries remain derived from the supplied CV. Bibliographic records may need occasional corrections as source databases evolve.
+## Install on your existing GitHub Pages site
 
-## Editing without a backend
+No GoDaddy changes, no DNS changes, no new hosting and no backend are required.
 
-- Add/correct research records in `assets/works.js`; keep the JSON array schema and unique `id` values.
-- Change location descriptions or coordinates in `assets/locations.js`. Do not claim reference points are actual study boundaries.
-- Edit climate location options in `climate.html` **and** the `config` object at the start of `assets/climate.js` to keep labels and coordinates synchronized.
-- To add actual study polygons, prepare independently validated GeoJSON with attribution and metadata; do not convert approximate markers into polygons.
-- There are no paid services or server secrets. If APIs become unavailable, fallbacks remain honest; consider a scheduled GitHub Actions workflow to cache OpenAlex snapshots in the future.
+1. Download and unzip `Majid_Farooq_Research_Website_v4_JK_Climate.zip` locally.
+2. Open https://github.com/majidrsgis-crypto/majidfarooq-website → **Code** → **Add file** → **Upload files**.
+3. Upload the **contents** of the extracted folder (not the ZIP itself), preserving paths. Replace older versions. At minimum, replace `climate.html` and `index.html`, and add `assets/climate-jk.css` and `assets/climate-jk.js`.
+4. Commit changes, then check **Actions → pages build and deployment**.
+5. Open https://majidfarooq.info/climate.html and refresh with Ctrl+Shift+R.
+6. Try **Historical → Srinagar → Load**, **Deep dives**, **Future → Load**, and the **Map**. If one provider is rate-limited, the dashboard reports the error; it does not insert substitute data.
 
-## Publish notes
+Keep the `CNAME` file (`majidfarooq.info`), the `assets` directory and `.nojekyll` intact.
 
-- The custom domain must continue pointing to the four GitHub Pages A addresses and `www` CNAME. No DNS changes are involved in ordinary site updates.
-- Google Scholar does not provide an official public citation-count API; only its profile link is displayed.
-- Do not publish private contact details, students' information or non-public project coordinates.
-- Font files are *not* bundled: Google Fonts are loaded from the public CDN. The site uses local serif/sans fallbacks if fonts are unavailable.
+## Sources
 
-**Deployment check:** This package's local HTML references and JavaScript syntax have been checked. Client-side API availability depends on browser access, CORS and provider rate limits; no claim is made that a live citation metric has been verified for this author at build time.
+- [World Bank CCKP — India](https://climateknowledgeportal.worldbank.org/country/india)
+- [World Bank CCKP — Download data / API](https://climateknowledgeportal.worldbank.org/download-data)
+- [World Bank CCKP — Gridded NetCDF documentation](https://worldbank.github.io/climateknowledgeportal/README.html)
+- [World Bank CCKP — India future climate trends](https://climateknowledgeportal.worldbank.org/country/india/trends-variability-projections)
+- [Open-Meteo — Historical API](https://open-meteo.com/en/docs/historical-weather-api)
+- [Open-Meteo — Climate / HighResMIP API](https://open-meteo.com/en/docs/climate-api)
+- [OpenStreetMap copyright / attribution](https://www.openstreetmap.org/copyright)
+
+Data and API provider terms apply. Open-Meteo's free hosting is subject to non-commercial use conditions and request limits. Source data is attributed on the dashboard; custom maps and charts are original.
+
+### QA / boundaries of testing
+
+Source files, references, JavaScript syntax, package structure and site relative links were checked before packaging. The development runtime blocks local browser navigation, and external CCKP / Open-Meteo responses could not be fetched in this runtime. Accordingly, **live API performance and end-to-end browser behavior remain to be validated after deployment**. All API failures are handled visibly without invented numbers.
