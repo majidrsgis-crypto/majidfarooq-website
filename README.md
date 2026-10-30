@@ -1,83 +1,67 @@
-# majidfarooq.info — academic research website
+# Dr. Majid Farooq — Research Website, v3
 
-A complete static multi-page academic website inspired by the **editorial, research-forward approach** of gowharmeraj.com, with an original design, copy and information architecture for Dr. Majid Farooq. Prepared 30 October 2026.
+**Domain:** https://majidfarooq.info  
+**Current GitHub repository:** https://github.com/majidrsgis-crypto/majidfarooq-website
 
-## What's included
+## What's new in version 3
 
-- `index.html` — editorial homepage, professional photograph, research overview, mapped locations, selected papers
-- `about.html` — academic biography, experience, education, honors
-- `research.html` — six research areas and methods
-- `projects.html` — selection of climate, GIS and environmental projects
-- `atlas.html` — interactive research geography and downloadable Google Earth KML
-- `publications.html` — searchable/filterable archive; BibTeX; DOI/search links; public ORCID integration
-- `notes.html` — blog landing page, with three editable starter explainers in `note-*.html`
-- `contact.html` — email, office affiliation, academic profiles
-- `credits.html` — source and data provenance
-- `assets/` — shared CSS/JS, bibliography, maps, photographs, public CV
-- `CNAME`, `.nojekyll`, `sitemap.xml`, `robots.txt` — GitHub Pages + indexing support
+1. **Research Impact** (`impact.html`): CV-derived unique publication counts plus OpenAlex metrics obtained by querying ORCID `0000-0002-7813-3474`. Citation totals, indexed works and h-index are *only* displayed if the ORCID author record is uniquely matched; no fabricated fallback citations. Includes publication-year chart, citation-year chart and top cited indexed work links.
+2. **Enhanced Research Atlas** (`atlas.html`): clickable Leaflet/OpenStreetMap map, publication/project filters, linked summaries, directory, export to GeoJSON and the existing KML. **Point coordinates are approximate reference locations; no study-area boundaries are represented.** The page degrades to the previous world SVG and location directory if Leaflet fails to load.
+3. **Climate Data Explorer** (`climate.html`): user-selected location, 1980–2025 date range, annual temperature and precipitation time series, 12-month mean seasonal cycle, annual data table and CSV download, obtained from the Open-Meteo ERA5 Historical Weather API. Data are exploratory **gridded ERA5 reanalysis** — not station observations, formal climate trends or forecasts.
+4. **Home and navigation:** three discreet homepage links to the data tools, with links also present in the mobile menu and footer. Original page structure, public biography, photos and bibliography are retained.
 
-**No backend, subscription, API key, Node installation or build step.** Photographs and CV are stored locally, not hot-linked. Browser loads external Google Fonts optionally; fallback fonts work without connection. A public ORCID request may be made when visitors open the publications page, but the static CV-derived archive remains usable if ORCID is unavailable.
+## Replace the deployed website on GitHub Pages
 
-### Publication library
+**Your domain and GoDaddy DNS do not need to change.** GitHub Pages can continue using `main` / `(root)` and `majidfarooq.info`.
 
-The archive contains **82 distinct records from the supplied CV**: 55 unique journal items, 6 conference papers, 12 book chapters and 9 books/edited works. Three repeated journal entries are consolidated. Data is in `assets/works.js`. The 82 count is *not* a real-time Scopus or Scholar total. ORCID fetches public work groups from `https://pub.orcid.org/v3.0/0000-0002-7813-3474/works` and de-duplicates by normalized title when accessible. Journal metadata is incomplete for some CV entries, so DOI/PDF is not invented; a title search link is shown when there is no verified DOI. BibTeX is an editable starting citation and should be verified against the publisher before publication.
+1. Keep a backup of the current website ZIP.
+2. Download and **extract** the full v3 ZIP on your computer. Do not upload the ZIP file itself.
+3. Open https://github.com/majidrsgis-crypto/majidfarooq-website and choose **Code**.
+4. Choose **Add file → Upload files**.
+5. Open the extracted v3 folder. Select all contents inside it, including all `.html` files and `assets`, and drag them into GitHub's upload area. Keep the existing directory structure. When asked to replace same-named files, use the new ones.
+6. Enter a commit message such as `Add impact dashboard, research map and climate explorer`, and choose **Commit changes**.
+7. Open **Actions** and check that the `pages build and deployment` workflow finishes, then refresh https://majidfarooq.info with Ctrl+Shift+R.
+8. Verify `/impact.html`, `/atlas.html` and `/climate.html`.
 
-### Research atlas
+> If GitHub's web upload won't replace certain files as a batch, edit/replace those files individually within the repository, or use GitHub Desktop (commit then push). Do not delete the repository, remove the `CNAME` file or modify GoDaddy DNS.
 
-A real Natural Earth-derived world outline is bundled locally as `assets/world.svg`. Reference points and their textual descriptions are in `assets/locations.js`, and a downloadable `assets/research-locations.kml` is provided. **Map markers are illustrative geographical reference points, not sampled coordinates or study footprints.**
+### Full v3 file inventory
 
-## Preview
+- `index.html` — homepage and three new portal links
+- `impact.html` — new research impact interface
+- `climate.html` — new ERA5 climate explorer interface
+- `atlas.html` — enhanced interactive atlas
+- `assets/impact.js` — OpenAlex fetch, caching and charts
+- `assets/climate.js` — ERA5 fetch, calculations, charts and CSV export
+- `assets/atlas-interactive.js` — Leaflet map, filters, location detail and GeoJSON
+- `assets/style.css` — existing design plus tool styles and responsive layout
+- `assets/locations.js` — sourced research reference locations
+- `assets/works.js` — CV-derived publications
+- All original `.html` content pages, portraits, CV, map geometry, icons, KML and navigation scripts
+- `CNAME` — contains `majidfarooq.info`; **retain**
+- `.nojekyll` — keep if included
 
-For a quick preview double-click `index.html` on your computer. Use `http://localhost` or a real hosted URL to test ORCID (the browser may block a request made from `file://`). If Python is installed, start a local server from the extracted directory:
+## Data sources and accuracy
 
-```bash
-python -m http.server 8000
-```
+- [OpenAlex API](https://help.openalex.org/api/): author metrics depend on a **single exact ORCID match**. API queries are attempted client-side, and the result is cached in the visitor's browser for 24 hours. If unavailable, the CV archive remains visible, while citation-related fields show `—` instead of made-up data. OpenAlex and Google Scholar metrics should not be presented interchangeably.
+- [ORCID](https://orcid.org/0000-0002-7813-3474): identity identifier used to match the OpenAlex author record.
+- [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api): non-commercial API access with rate limits, no embedded secret. Uses `models=era5` at `archive-api.open-meteo.com`, requesting `temperature_2m_mean,precipitation_sum` daily, GMT days. ERA5 is a roughly 0.25-degree grid; geographic selection is a **point query** (not gridded clipping or district-level extraction). Not a substitute for quality-controlled station data or robust trend analysis.
+- [Leaflet](https://leafletjs.com/download) 1.9.4 via official integrity-pinned CDN; [OpenStreetMap](https://www.openstreetmap.org/copyright) tiles, with attribution and no bulk downloading. Basemap tile access requires internet and may be rate-limited.
+- Personal publication and project summaries remain derived from the supplied CV. Bibliographic records may need occasional corrections as source databases evolve.
 
-Open `http://localhost:8000/`.
+## Editing without a backend
 
-## Deploy on GitHub Pages + GoDaddy domain `majidfarooq.info`
+- Add/correct research records in `assets/works.js`; keep the JSON array schema and unique `id` values.
+- Change location descriptions or coordinates in `assets/locations.js`. Do not claim reference points are actual study boundaries.
+- Edit climate location options in `climate.html` **and** the `config` object at the start of `assets/climate.js` to keep labels and coordinates synchronized.
+- To add actual study polygons, prepare independently validated GeoJSON with attribution and metadata; do not convert approximate markers into polygons.
+- There are no paid services or server secrets. If APIs become unavailable, fallbacks remain honest; consider a scheduled GitHub Actions workflow to cache OpenAlex snapshots in the future.
 
-1. Sign in to GitHub and create a **public** repository, e.g. `majidfarooq-website`.
-2. Upload all website files **in the repository root**, keeping the `assets` directory intact. The root must contain `index.html`, `CNAME`, `.nojekyll`, and all `.html` pages.
-3. Open **Settings → Pages**. Set **Source: Deploy from a branch**, **Branch: main**, **Folder: /(root)**, and **Save**.
-4. In **Settings → Pages → Custom domain**, enter **`majidfarooq.info`** and save. The included `CNAME` file already contains that domain. Keep the same custom-domain value in GitHub Pages settings.
-5. In GoDaddy → My Domains → `majidfarooq.info` → **DNS → Manage DNS**, set the following *apex* A records for `@`:
+## Publish notes
 
-| Type | Name | Data |
-|---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
+- The custom domain must continue pointing to the four GitHub Pages A addresses and `www` CNAME. No DNS changes are involved in ordinary site updates.
+- Google Scholar does not provide an official public citation-count API; only its profile link is displayed.
+- Do not publish private contact details, students' information or non-public project coordinates.
+- Font files are *not* bundled: Google Fonts are loaded from the public CDN. The site uses local serif/sans fallbacks if fonts are unavailable.
 
-6. For the **`www`** subdomain, add/edit a CNAME record named `www` pointing to `YOUR-GITHUB-USERNAME.github.io` (replace username; do **not** append your repository name). Remove only conflicting `@` A and `www` CNAME records used by an old website. **Do not delete MX, SPF, DKIM, DMARC or email-related TXT records.** If GoDaddy is not your authoritative DNS host, edit DNS at the actual nameserver provider instead.
-7. After DNS validation and certificate issuance, enable **Enforce HTTPS** under GitHub Pages. Confirm both `https://majidfarooq.info` and `https://www.majidfarooq.info` work and redirect consistently. DNS may take up to 48 hours.
-
-Official GitHub documentation: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
-
-## Deploy on Vercel instead
-
-1. Import the GitHub repository to https://vercel.com/new.
-2. Choose **Other** / no framework, leave build command unset, publish the repository root as a static site.
-3. Go to Vercel project **Settings → Domains** and add `majidfarooq.info` (and `www.majidfarooq.info` if desired).
-4. Use the **specific DNS records Vercel shows in your project** in GoDaddy; remove conflicting old GitHub Pages website A/CNAME records if switching. Keep mail-related DNS intact.
-
-## Customize and maintain
-
-- **Bio / project copy / headings:** Edit their respective `.html` files using VS Code.
-- **Style and layout:** Edit `assets/style.css` (colors are declared at the top as CSS custom properties).
-- **Navigation, ORCID, map and archive interactions:** `assets/site.js`.
-- **Add a publication:** add one object to the array in `assets/works.js`, retaining `id`, `type` (`journal`, `conference`, `book`, `chapter`, `preprint`), `year`, `title`, `authors`, `venue`, optional `doi` and `pdf`.
-- **Academic notes:** Edit `notes.html` and corresponding `note-*.html` article files; create additional articles by copying an existing one and linking to it.
-- **Research atlas:** `assets/locations.js` contains reference-point data; if you edit locations, update `research-locations.kml` accordingly.
-- **Portraits:** Replace `assets/majid-formal.webp` or `assets/majid-outdoor.webp` with optimized photos retaining their filenames.
-- **CV:** Update the *public* PDF `assets/Majid_Farooq_Public_CV.pdf`. Never upload a CV containing home address, date of birth or private referees' contacts if you do not want them public.
-- **Profile links and email:** Search in `.html` for the current ORCID, Google Scholar, LinkedIn and government email URLs and update as required. ResearchGate was not linked because no verified public URL was supplied.
-- **Metadata and custom domain:** Update canonical and OG URL values and `CNAME` if changing the website domain.
-
-### Notes on privacy and accuracy
-
-This is a personal academic website, **not an official government portal**. Professional details are based on the user-supplied CV and may require updates as roles change. Google Scholar provides no supported public anonymous client API for reliable live citation totals; citation metrics are deliberately not fabricated. The public CV was previously prepared with residential and referee-private details removed. The notes are original general-audience explainers, not reported findings of new studies. The world map is generated from Natural Earth low-resolution public-domain data.
-
-© Dr. Majid Farooq. Original site design and structure for `majidfarooq.info`.
+**Deployment check:** This package's local HTML references and JavaScript syntax have been checked. Client-side API availability depends on browser access, CORS and provider rate limits; no claim is made that a live citation metric has been verified for this author at build time.
