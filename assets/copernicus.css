@@ -34,3 +34,13 @@
 .cp-native-method{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:10px;line-height:1.6;color:var(--text2)}
 .cp-tile-actions{align-items:center}.cp-tile-actions .cp-btn{flex-grow:0}
 @media(max-width:650px){.cp-native-body{min-height:375px;padding:15px 15px 18px}.cp-native-caption{letter-spacing:.5px}.cp-chart-host{min-height:190px}.cp-tile-actions .cp-btn{flex:1;min-width:125px}}
+
+/* V7 embedded within the long J&K climate observatory page */
+.cp-embedded-intro{padding:78px 0 28px;border-top:1px solid var(--line);scroll-margin-top:92px;background:var(--bg)}
+.cp-embedded-intro h2{font:600 clamp(43px,5vw,72px)/.97 var(--serif);letter-spacing:-1.5px;margin:12px 0 22px;}
+.cp-embedded-intro h2 em{font-weight:400;color:var(--accent)}
+.cp-embedded-intro p{font-size:14px;line-height:1.9;color:var(--text2);max-width:760px;margin:0 0 20px}
+.cp-quick-links{display:flex;flex-wrap:wrap;gap:20px}.cp-quick-links a{font-weight:700;font-size:12px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.cp-embedded-controls{scroll-margin-top:85px}.cp-embedded-controls .cp-toolbar{border-bottom:1px solid var(--line)}
+.cp-dashboard{padding-top:32px}.cp-footnotes{padding-top:38px;padding-bottom:44px}
+@media(max-width:650px){.cp-embedded-intro{padding:45px 0 25px}.cp-embedded-intro h2{font-size:49px}.cp-quick-links{gap:12px}}
