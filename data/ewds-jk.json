@@ -1,0 +1,7 @@
+{
+  "status": "not_configured",
+  "source": "Copernicus Emergency Management Service / GloFAS historical",
+  "dataset": "cems-glofas-historical",
+  "note": "No genuine EWDS data have been downloaded or published yet. Configure a GitHub Actions secret and run the on-demand workflow; no invented values are included.",
+  "places": []
+}

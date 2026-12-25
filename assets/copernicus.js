@@ -11,11 +11,15 @@ const appMap={
 };
 const month=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const point=()=>{const [lat,lon]=region.value.split(',').map(Number);return {lat,lon};};
+const jkPicker=document.querySelector('#jkPlace');
+if(jkPicker){const matching={'srinagar':0,'jammu':1,'anantnag':2,'baramulla':3,'kupwara':4,'doda':5,'poonch':6,'kishtwar':7};jkPicker.addEventListener('change',()=>{const idx=matching[jkPicker.value];if(idx!==undefined&&idx<region.options.length){region.selectedIndex=idx;region.dispatchEvent(new Event('change'));}});}
 const fin=n=>typeof n==='number'&&Number.isFinite(n);
 const mean=a=>{const v=a.filter(fin);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};
 const fmt=(v,d=1)=>fin(v)?v.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const config={era:{api:'archive'},atlas:{api:'climate'},pulse:{api:'weather'},thermal:{api:'weather'}};
 const state={lastLocation:null,controllers:[]};
+let cpStarted=false;
+const startIfVisible=()=>{if(!cpStarted){cpStarted=true;refresh();}};
 function dateISO(d){return d.toISOString().slice(0,10);}
 function urls(c){const today=new Date(),last=new Date(today);last.setUTCDate(last.getUTCDate()-7);const first=new Date(last);first.setUTCDate(first.getUTCDate()-30);
  const q=(u,p)=>{const a=new URL(u);for(const [k,v] of Object.entries(p))a.searchParams.set(k,String(v));return a.toString()};
@@ -57,7 +61,10 @@ async function refresh(){state.controllers.forEach(c=>c.abort());state.controlle
  const promises=new Map();await Promise.all(jobs.map(async([k,url,render])=>{if(!promises.has(url))promises.set(url,fetchData(url,controller.signal));try{const d=await promises.get(url);if(controller.signal.aborted)return;render(d);}catch(err){if(controller.signal.aborted)return;setState(k,'Preview unavailable','error');metrics(k,[['Source','Open-Meteo'],['Status','Not available']]);message(k,'Public data preview could not load ('+String(err.message||err).slice(0,100)+'). Open the original application or use the existing J&K Climate Explorer.');}}));clearTimeout(timeout);
 }
 for(const tile of Object.values(tiles)){tile.querySelector('[data-cp-load]').addEventListener('click',refresh);}
-region.addEventListener('change',()=>{links();const note=document.querySelector('#cp-focus-note');if(note)note.textContent=`Map reference: ${region.selectedOptions[0].textContent}. Point-grid preview only, not a district or UT mean.`;refresh();});
+region.addEventListener('change',()=>{links();const note=document.querySelector('#cp-focus-note');if(note)note.textContent=`Map reference: ${region.selectedOptions[0].textContent}. Point-grid preview only, not a district or UT mean.`;if(cpStarted)refresh();});
 const all=document.querySelector('[data-cp-loadall]');if(all)all.addEventListener('click',refresh);
-links();refresh();
+links();
+const section=document.querySelector('#jk-copernicus');
+if(section && "IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();startIfVisible();}},{rootMargin:'280px 0px'});observer.observe(section);}
+else startIfVisible();
 })();
