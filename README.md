@@ -69,3 +69,14 @@ Data and API provider terms apply. Open-Meteo's free hosting is subject to non-c
 ### QA / boundaries of testing
 
 Source files, references, JavaScript syntax, package structure and site relative links were checked before packaging. The development runtime blocks local browser navigation, and external CCKP / Open-Meteo responses could not be fetched in this runtime. Accordingly, **live API performance and end-to-end browser behavior remain to be validated after deployment**. All API failures are handled visibly without invented numbers.
+
+
+## Version 5 — Copernicus four-window workspace (December 2026)
+
+- New `copernicus.html`, `assets/copernicus.css`, `assets/copernicus.js`.
+- `climate.html` links to the new workspace while preserving its original data explorer.
+- Srinagar is the initial coordinate for ERA Explorer and Thermal Trace. Eight J&K reference locations can be chosen.
+- Climate Atlas still needs an in-app J&K region selection; Climate Pulse remains global.
+- The pages try standard iframe embedding only when requested. Copernicus may disallow embedding: each window has a guaranteed external-source link instead.
+- Upload *all extracted files and directories* to the existing GitHub repo; your CNAME and DNS remain unchanged.
+- This upgrade does not reproduce the Copernicus datasets or claim J&K-wide regional aggregates.
